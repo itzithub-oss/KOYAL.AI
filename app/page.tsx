@@ -257,6 +257,7 @@ function KoyalApp() {
   const [tasksOpen, setTasksOpen] = useState(false);
   const [rateReviewOpen, setRateReviewOpen] = useState(false);
   const [aiDetailsOpen, setAiDetailsOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [downloadAppOpen, setDownloadAppOpen] = useState(false);
   const [findUpOpen, setFindUpOpen] = useState(false);
   const [travelOpen, setTravelOpen] = useState(false);
@@ -1316,7 +1317,6 @@ function KoyalApp() {
             <img className={styles.brandBird} src="/koyal-bird.png" alt="KOYAL bird" />
             <div className={styles.brandName}>KOYAL <span>AI</span></div>
             <div className={styles.brandTagline}>Intelligence with a Softer Soul</div>
-            <div className={styles.credits}>Brought to you by<br/><strong>Divyansh Acharjee, Tejas Raj &amp; Kavya Patel</strong></div>
             <div className={styles.credits}>A product of <strong>Enrapture Philia PVT Ltd.</strong></div>
           </div>
           {isAdminAccount && <button type="button" onClick={() => { window.location.assign("/admin"); closeSidebar(); }} className={styles.adminNavButton}><Icon name="diamond"/><strong>Admin Panel</strong><span>›</span></button>}
@@ -1363,7 +1363,8 @@ function KoyalApp() {
             <button type="button" onClick={() => { if (requireSignIn("access subscription plans")) setSubscriptionOpen(true); closeSidebar(); }} className={styles.navItem}><Icon name="diamond"/>Subscription</button>
             <button type="button" onClick={() => { setRateReviewOpen(true); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} className={`${styles.navItem} ${rateReviewOpen ? styles.navOn : ""}`}><Icon name="message"/>Rate &amp; Review<span className={styles.navSmall}>Feedback</span></button>
             <button type="button" onClick={() => { setAiDetailsOpen(true); setDownloadAppOpen(false); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setDailyHubOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} className={`${styles.navItem} ${aiDetailsOpen ? styles.navOn : ""}`}><Icon name="message"/>AI Details<span className={styles.navSmall}>Contact</span></button>
-            <button type="button" onClick={() => { setDownloadAppOpen(true); setAiDetailsOpen(false); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDailyHubOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} className={`${styles.navItem} ${downloadAppOpen ? styles.navOn : ""}`}><Icon name="arrow"/>Download App<span className={styles.navSmall}>Android</span></button>
+            <button type="button" onClick={() => { setDownloadAppOpen(true); setAiDetailsOpen(false); setCreditsOpen(false); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDailyHubOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} className={`${styles.navItem} ${downloadAppOpen ? styles.navOn : ""}`}><Icon name="arrow"/>Download App<span className={styles.navSmall}>Android</span></button>
+            <button type="button" onClick={() => { setCreditsOpen(true); setDownloadAppOpen(false); setAiDetailsOpen(false); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDailyHubOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} className={`${styles.navItem} ${creditsOpen ? styles.navOn : ""}`}><Icon name="diamond"/>Credits for AI<span className={styles.navSmall}>Acknowledgements</span></button>
           </nav>
           <div className={styles.policyLinks} aria-label="Legal policies">
             <span className={styles.policyLinksTitle}>LEGAL &amp; POLICIES</span>
@@ -1452,6 +1453,15 @@ function KoyalApp() {
         <div className={styles.downloadAppCard}><div className={styles.downloadAppLogo}><img src="/koyal-bird.png" alt="KOYAL AI"/></div><div className={styles.downloadAppCopy}><span>ANDROID APPLICATION</span><h3>KOYAL AI</h3><p>Version 1.0.0 · Android APK</p><a className={styles.downloadAppButton} href="https://github.com/itzithub-oss/KOYAL.AI/releases/download/v1.0.0/app-debug.1.apk" target="_blank" rel="noopener noreferrer" download>↓ Download for Android</a><small>If prompted, allow your browser to download the APK. Android may ask you to permit installation from this source.</small></div></div>
         <div className={styles.downloadAppSteps}><strong>How to install</strong><ol><li>Download the APK to your Android phone.</li><li>Open the downloaded file.</li><li>If Android asks, allow installation from your browser or file manager.</li><li>Tap Install, then open KOYAL AI.</li></ol><p>Only install the APK if you trust its source. Keep Android Play Protect enabled.</p></div>
         <button type="button" className={styles.reviewBack} onClick={() => setDownloadAppOpen(false)}>← Back to Chat</button>
+      </section>}
+      {creditsOpen && <section role="region" aria-label="KOYAL AI credits" style={{ position:"absolute", zIndex:12, inset:0, display:"flex", flexDirection:"column", gap:22, overflowY:"auto", padding:"clamp(22px,4vw,42px)", color:"#fff", background:"radial-gradient(ellipse at 82% 4%,rgba(197,37,88,.23),transparent 34%),linear-gradient(145deg,#130d19 0%,#0b0911 62%,#100a13 100%)" }}>
+        <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:16, width:"100%", maxWidth:850, margin:"0 auto" }}><div><div className={styles.aiDetailsEyebrow}>KOYAL AI · ACKNOWLEDGEMENTS</div><h2 style={{ margin:"12px 0 9px", fontSize:"clamp(34px,5vw,52px)", letterSpacing:"-.05em" }}>Credits <span style={{ color:"#ff5b8d" }}>for AI.</span></h2><p style={{ maxWidth:620, margin:0, color:"#c4b6c9", fontSize:14, lineHeight:1.7 }}>The people, technology and organisation behind KOYAL AI.</p></div><button type="button" className={styles.profileClose} aria-label="Close Credits" onClick={() => setCreditsOpen(false)}><Icon name="x" size={22}/></button></div>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,250px),1fr))", gap:14, width:"100%", maxWidth:850, margin:"0 auto" }}>
+          <article style={{ padding:22, border:"1px solid rgba(255,125,166,.28)", borderRadius:18, background:"linear-gradient(145deg,rgba(48,24,44,.78),rgba(17,13,25,.94))" }}><small style={{ color:"#ff91b1", fontSize:10, fontWeight:800, letterSpacing:".15em" }}>PRODUCT &amp; ORGANISATION</small><h3 style={{ margin:"10px 0 7px", fontSize:21 }}>KOYAL AI</h3><p style={{ margin:0, color:"#c4b6c9", fontSize:13, lineHeight:1.7 }}>A product of <strong style={{ color:"#fff" }}>Enrapture Philia PVT Ltd.</strong></p></article>
+          <article style={{ padding:22, border:"1px solid rgba(255,125,166,.28)", borderRadius:18, background:"linear-gradient(145deg,rgba(48,24,44,.78),rgba(17,13,25,.94))" }}><small style={{ color:"#ff91b1", fontSize:10, fontWeight:800, letterSpacing:".15em" }}>AI TECHNOLOGY</small><h3 style={{ margin:"10px 0 7px", fontSize:21 }}>Google Gemini</h3><p style={{ margin:0, color:"#c4b6c9", fontSize:13, lineHeight:1.7 }}>AI model technology used to help power KOYAL AI responses.</p></article>
+        </div>
+        <p style={{ width:"100%", maxWidth:850, margin:"0 auto", color:"#9f91a7", fontSize:11, lineHeight:1.7 }}>KOYAL AI is the product experience; third-party names and technologies remain the property of their respective owners.</p>
+        <button type="button" className={styles.reviewBack} style={{ width:"min(850px,100%)", margin:"0 auto" }} onClick={() => setCreditsOpen(false)}>← Back to Chat</button>
       </section>}
       {aiDetailsOpen && <section className={styles.aiDetailsSection} role="region" aria-label="KOYAL AI details and contact">
         <div className={styles.aiDetailsHeader}>
@@ -1714,7 +1724,7 @@ function KoyalApp() {
               </div>
               <p style={{ margin:0, fontSize:11, opacity:.6 }}>Code is generated by AI and is not executed or security-tested inside this workspace. Review it before running.</p>
             </div>}
-            {!codeModeOpen && !profileOpen && !memoryOpen && !tasksOpen && !rateReviewOpen && !findUpOpen && !travelOpen && !downloadAppOpen && <div className={styles.chatScroll}>
+            {!codeModeOpen && !profileOpen && !memoryOpen && !tasksOpen && !rateReviewOpen && !findUpOpen && !travelOpen && !downloadAppOpen && !creditsOpen && <div className={styles.chatScroll}>
               <div className={styles.messages}>
                 {visibleMessages.length === 0 && <div className={styles.noResults}>No matching messages found.</div>}
                 {visibleMessages.map((message, index) => <div key={`${index}-${message.role}`} className={`${styles.messageRow} ${message.role === "user" ? styles.userRow : styles.assistantRow}`}>
@@ -1748,7 +1758,7 @@ function KoyalApp() {
             </div>}
           </section>
 
-          {!codeModeOpen && !profileOpen && !memoryOpen && !tasksOpen && !findUpOpen && !travelOpen && !downloadAppOpen && <div className={styles.bottomArea}>
+          {!codeModeOpen && !profileOpen && !memoryOpen && !tasksOpen && !findUpOpen && !travelOpen && !downloadAppOpen && !creditsOpen && <div className={styles.bottomArea}>
             <div className={`${styles.effortCard} ${thinkingEffortOpen ? styles.effortCardOpen : ""}`}>
               <button className={styles.effortToggle} type="button" aria-expanded={thinkingEffortOpen} aria-controls="thinking-effort-controls" onClick={() => setThinkingEffortOpen((open) => !open)}>
                 <span className={styles.effortHeading}>Thinking Effort</span>
