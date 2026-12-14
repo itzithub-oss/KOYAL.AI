@@ -231,6 +231,7 @@ function KoyalApp() {
   const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
   const [activeChatId, setActiveChatId] = useState("");
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [whatsNewExpanded, setWhatsNewExpanded] = useState(false);
   const [historyQuery, setHistoryQuery] = useState("");
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -1373,27 +1374,43 @@ function KoyalApp() {
             <a href="/policies/refund-and-cancellation">Refund &amp; Cancellation</a>
             <a href="/policies/subscription-and-renewal">Subscription &amp; Renewal</a>
           </div>
-          <section aria-labelledby="whats-new-title" style={{ margin: "12px 2px 14px", padding: "13px 12px", borderRadius: 15, border: "1px solid rgba(255,91,133,.38)", background: "linear-gradient(145deg,rgba(55,16,39,.96),rgba(18,12,26,.98))", boxShadow: "0 8px 22px rgba(0,0,0,.22)" }}>
-            <span style={{ color: "#ff91b1", fontSize: 9, fontWeight: 800, letterSpacing: ".13em" }}>PRODUCT UPDATE · v6.0</span>
-            <h2 id="whats-new-title" style={{ margin: "5px 0 6px", fontSize: 16, lineHeight: 1.25 }}>What’s New in KOYAL AI</h2>
-            <p style={{ margin: "0 0 10px", fontSize: 11, lineHeight: 1.5, opacity: .82 }}>Explore the latest tools and improvements.</p>
-            <ul style={{ display: "grid", gridTemplateColumns: "1fr", gap: 6, margin: "0 0 12px", paddingLeft: 16, fontSize: 11, lineHeight: 1.4 }}>
-              <li>Chat history and conversation memory</li>
-              <li>Daily AI Hub and changing daily thoughts</li>
-              <li>FIND UP business discovery</li>
-              <li>Tours &amp; Travels trip planning</li>
-              <li>Teacher, Study and Code Modes</li>
-              <li>Voice, tasks and chat summaries</li>
-              <li style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                <span>🎨 Image Generation</span><span style={{ flexShrink: 0, padding: "3px 7px", borderRadius: 999, border: "1px solid rgba(255,190,105,.42)", background: "rgba(255,190,105,.10)", color: "#ffd18b", fontSize: 9, fontWeight: 800, letterSpacing: ".04em" }}>COMING SOON</span>
-              </li>
-              <li style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-                <span>🎬 Video Generation</span><span style={{ flexShrink: 0, padding: "3px 7px", borderRadius: 999, border: "1px solid rgba(255,190,105,.42)", background: "rgba(255,190,105,.10)", color: "#ffd18b", fontSize: 9, fontWeight: 800, letterSpacing: ".04em" }}>COMING SOON</span>
-              </li>
-            </ul>
-            <button type="button" onClick={() => { setDailyHubOpen(true); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDownloadAppOpen(false); setCreditsOpen(false); setAiDetailsOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", padding: "9px 12px", border: 0, borderRadius: 999, background: "linear-gradient(100deg,#ff477d,#a72c82)", color: "#fff", fontWeight: 800, fontSize: 12, cursor: "pointer", boxShadow: "0 6px 16px rgba(255,71,125,.2)" }}>
-              Try Now <span aria-hidden="true">→</span>
+          <section aria-labelledby="whats-new-title" style={{ margin: "12px 2px 14px", borderRadius: 15, border: "1px solid rgba(255,91,133,.32)", background: "linear-gradient(145deg,rgba(55,16,39,.88),rgba(18,12,26,.96))", boxShadow: "0 8px 22px rgba(0,0,0,.18)", overflow: "hidden" }}>
+            <button
+              type="button"
+              aria-expanded={whatsNewExpanded}
+              aria-controls="whats-new-content"
+              onClick={() => setWhatsNewExpanded((open) => !open)}
+              style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", padding: "13px 12px", border: 0, background: "transparent", color: "inherit", textAlign: "left", cursor: "pointer" }}
+            >
+              <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 34, height: 34, flexShrink: 0, borderRadius: 11, color: "#ff9ab5", background: "rgba(255,91,133,.13)", border: "1px solid rgba(255,91,133,.22)", fontSize: 17 }}>✦</span>
+              <span style={{ display: "grid", gap: 3, flex: 1, minWidth: 0 }}>
+                <strong id="whats-new-title" style={{ fontSize: 13, lineHeight: 1.2 }}>What’s New</strong>
+                <span style={{ color: "rgba(255,255,255,.68)", fontSize: 10, lineHeight: 1.3 }}>Discover the latest in KOYAL AI</span>
+              </span>
+              <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 27, height: 27, flexShrink: 0, borderRadius: 9, background: "rgba(255,255,255,.07)", color: "#ff9ab5", fontSize: 17, transform: whatsNewExpanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform .2s ease" }}>⌄</span>
             </button>
+            {whatsNewExpanded && (
+              <div id="whats-new-content" style={{ padding: "0 12px 12px", borderTop: "1px solid rgba(255,255,255,.08)" }}>
+                <p style={{ margin: "10px 0 9px", fontSize: 11, lineHeight: 1.5, opacity: .82 }}>Explore the latest tools and improvements.</p>
+                <ul style={{ display: "grid", gridTemplateColumns: "1fr", gap: 7, margin: "0 0 12px", paddingLeft: 16, fontSize: 11, lineHeight: 1.4 }}>
+                  <li>Chat history and conversation memory</li>
+                  <li>Daily AI Hub and changing daily thoughts</li>
+                  <li>FIND UP business discovery</li>
+                  <li>Tours &amp; Travels trip planning</li>
+                  <li>Teacher, Study and Code Modes</li>
+                  <li>Voice, tasks and chat summaries</li>
+                  <li style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                    <span>🎨 Image Generation</span><span style={{ flexShrink: 0, padding: "3px 7px", borderRadius: 999, border: "1px solid rgba(255,190,105,.42)", background: "rgba(255,190,105,.10)", color: "#ffd18b", fontSize: 9, fontWeight: 800, letterSpacing: ".04em" }}>COMING SOON</span>
+                  </li>
+                  <li style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                    <span>🎬 Video Generation</span><span style={{ flexShrink: 0, padding: "3px 7px", borderRadius: 999, border: "1px solid rgba(255,190,105,.42)", background: "rgba(255,190,105,.10)", color: "#ffd18b", fontSize: 9, fontWeight: 800, letterSpacing: ".04em" }}>COMING SOON</span>
+                  </li>
+                </ul>
+                <button type="button" onClick={() => { setDailyHubOpen(true); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDownloadAppOpen(false); setCreditsOpen(false); setAiDetailsOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", padding: "9px 12px", border: 0, borderRadius: 999, background: "linear-gradient(100deg,#ff477d,#a72c82)", color: "#fff", fontWeight: 800, fontSize: 12, cursor: "pointer", boxShadow: "0 6px 16px rgba(255,71,125,.2)" }}>
+                  Explore Daily AI Hub <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            )}
           </section>
           <button type="button" className={`${styles.sidebarProfile} ${isAdminAccount ? styles.sidebarProfileAdmin : ""}`} onClick={openProfile} aria-label="Open your profile">
             <div className={styles.sidebarProfileTop}>
@@ -1413,7 +1430,6 @@ function KoyalApp() {
             <div className={styles.headerBrand}>
               <span className={styles.headerAvatar}><img src="/koyal-bird.png" alt=""/></span>
               <span className={styles.headerText}><strong>KOYAL <em>AI</em></strong><small>INTELLIGENCE WITH A SOFTER SOUL</small></span>
-              <span aria-label="Current version 6.0" style={{ marginLeft: 10, padding: "5px 10px", borderRadius: 999, border: "1px solid rgba(255,105,145,.45)", background: "rgba(255,71,109,.10)", color: "#ff9ab5", fontSize: 11, fontWeight: 800, letterSpacing: ".06em", whiteSpace: "nowrap" }}>v6.0</span>
             </div>
             <div className={styles.topActions}>
               {searchOpen && <input value={search} onChange={(e) => setSearch(e.target.value)} autoFocus className={styles.searchInput} placeholder="Search this chat..." aria-label="Search messages"/>}{searchOpen && search.trim() && <small aria-live="polite" style={{ whiteSpace: "nowrap", opacity: .75 }}>{visibleMessages.length} match{visibleMessages.length === 1 ? "" : "es"}</small>}
