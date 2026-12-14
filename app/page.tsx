@@ -1797,7 +1797,7 @@ function KoyalApp() {
               </div>
             </form>
           </div>}
-          <section aria-labelledby="whats-new-title" style={{ margin: "18px 18px 24px", padding: "20px 22px", borderRadius: 20, border: "1px solid rgba(255,91,133,.30)", background: "linear-gradient(135deg,rgba(95,19,54,.24),rgba(31,17,39,.55))", boxShadow: "0 12px 35px rgba(0,0,0,.16)" }}>
+          <section aria-labelledby="whats-new-title" style={{ position: "sticky", bottom: 0, zIndex: 5, flex: "0 0 auto", margin: "0 18px 12px", padding: "15px 20px", borderRadius: 18, border: "1px solid rgba(255,91,133,.38)", background: "linear-gradient(135deg,rgba(40,12,29,.98),rgba(18,12,26,.98))", boxShadow: "0 -8px 28px rgba(0,0,0,.38)" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 12 }}>
               <div>
                 <span style={{ color: "#ff91b1", fontSize: 10, fontWeight: 800, letterSpacing: ".18em" }}>PRODUCT UPDATE · v6.0</span>
