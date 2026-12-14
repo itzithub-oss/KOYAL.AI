@@ -1384,6 +1384,12 @@ function KoyalApp() {
               <li>Tours &amp; Travels trip planning</li>
               <li>Teacher, Study and Code Modes</li>
               <li>Voice, tasks and chat summaries</li>
+              <li style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <span>🎨 Image Generation</span><span style={{ flexShrink: 0, padding: "3px 7px", borderRadius: 999, border: "1px solid rgba(255,190,105,.42)", background: "rgba(255,190,105,.10)", color: "#ffd18b", fontSize: 9, fontWeight: 800, letterSpacing: ".04em" }}>COMING SOON</span>
+              </li>
+              <li style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+                <span>🎬 Video Generation</span><span style={{ flexShrink: 0, padding: "3px 7px", borderRadius: 999, border: "1px solid rgba(255,190,105,.42)", background: "rgba(255,190,105,.10)", color: "#ffd18b", fontSize: 9, fontWeight: 800, letterSpacing: ".04em" }}>COMING SOON</span>
+              </li>
             </ul>
             <button type="button" onClick={() => { setDailyHubOpen(true); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDownloadAppOpen(false); setCreditsOpen(false); setAiDetailsOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", padding: "9px 12px", border: 0, borderRadius: 999, background: "linear-gradient(100deg,#ff477d,#a72c82)", color: "#fff", fontWeight: 800, fontSize: 12, cursor: "pointer", boxShadow: "0 6px 16px rgba(255,71,125,.2)" }}>
               Try Now <span aria-hidden="true">→</span>
