@@ -1387,6 +1387,7 @@ function KoyalApp() {
                 <strong id="whats-new-title" style={{ fontSize: 13, lineHeight: 1.2 }}>What’s New</strong>
                 <span style={{ color: "rgba(255,255,255,.68)", fontSize: 10, lineHeight: 1.3 }}>Discover the latest in KOYAL AI</span>
               </span>
+              <span style={{ flexShrink: 0, padding: "4px 7px", borderRadius: 7, border: "1px solid rgba(255,105,145,.35)", background: "rgba(255,71,109,.10)", color: "#ff9ab5", fontSize: 10, fontWeight: 800, letterSpacing: ".03em" }}>v6.0</span>
               <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: 27, height: 27, flexShrink: 0, borderRadius: 9, background: "rgba(255,255,255,.07)", color: "#ff9ab5", fontSize: 17, transform: whatsNewExpanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform .2s ease" }}>⌄</span>
             </button>
             {whatsNewExpanded && (
