@@ -1373,6 +1373,22 @@ function KoyalApp() {
             <a href="/policies/refund-and-cancellation">Refund &amp; Cancellation</a>
             <a href="/policies/subscription-and-renewal">Subscription &amp; Renewal</a>
           </div>
+          <section aria-labelledby="whats-new-title" style={{ margin: "12px 2px 14px", padding: "13px 12px", borderRadius: 15, border: "1px solid rgba(255,91,133,.38)", background: "linear-gradient(145deg,rgba(55,16,39,.96),rgba(18,12,26,.98))", boxShadow: "0 8px 22px rgba(0,0,0,.22)" }}>
+            <span style={{ color: "#ff91b1", fontSize: 9, fontWeight: 800, letterSpacing: ".13em" }}>PRODUCT UPDATE · v6.0</span>
+            <h2 id="whats-new-title" style={{ margin: "5px 0 6px", fontSize: 16, lineHeight: 1.25 }}>What’s New in KOYAL AI</h2>
+            <p style={{ margin: "0 0 10px", fontSize: 11, lineHeight: 1.5, opacity: .82 }}>Explore the latest tools and improvements.</p>
+            <ul style={{ display: "grid", gridTemplateColumns: "1fr", gap: 6, margin: "0 0 12px", paddingLeft: 16, fontSize: 11, lineHeight: 1.4 }}>
+              <li>Chat history and conversation memory</li>
+              <li>Daily AI Hub and changing daily thoughts</li>
+              <li>FIND UP business discovery</li>
+              <li>Tours &amp; Travels trip planning</li>
+              <li>Teacher, Study and Code Modes</li>
+              <li>Voice, tasks and chat summaries</li>
+            </ul>
+            <button type="button" onClick={() => { setDailyHubOpen(true); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDownloadAppOpen(false); setCreditsOpen(false); setAiDetailsOpen(false); setCodeModeOpen(false); setHistoryOpen(false); closeSidebar(); }} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", padding: "9px 12px", border: 0, borderRadius: 999, background: "linear-gradient(100deg,#ff477d,#a72c82)", color: "#fff", fontWeight: 800, fontSize: 12, cursor: "pointer", boxShadow: "0 6px 16px rgba(255,71,125,.2)" }}>
+              Try Now <span aria-hidden="true">→</span>
+            </button>
+          </section>
           <button type="button" className={`${styles.sidebarProfile} ${isAdminAccount ? styles.sidebarProfileAdmin : ""}`} onClick={openProfile} aria-label="Open your profile">
             <div className={styles.sidebarProfileTop}>
               {isAdminAccount ? <img className={styles.sidebarAdminBird} src="/koyal-bird.png" alt="KOYAL bird" /> : <WingedAvatar photo={profile.photo} supreme={effectivePlan === "Supreme"} variant="small" />}
@@ -1797,27 +1813,7 @@ function KoyalApp() {
               </div>
             </form>
           </div>}
-          <section aria-labelledby="whats-new-title" style={{ position: "sticky", bottom: 0, zIndex: 5, flex: "0 0 auto", margin: "0 18px 12px", padding: "15px 20px", borderRadius: 18, border: "1px solid rgba(255,91,133,.38)", background: "linear-gradient(135deg,rgba(40,12,29,.98),rgba(18,12,26,.98))", boxShadow: "0 -8px 28px rgba(0,0,0,.38)" }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 12 }}>
-              <div>
-                <span style={{ color: "#ff91b1", fontSize: 10, fontWeight: 800, letterSpacing: ".18em" }}>PRODUCT UPDATE · v6.0</span>
-                <h2 id="whats-new-title" style={{ margin: "5px 0 0", fontSize: 20 }}>What’s New in KOYAL AI</h2>
-              </div>
-              <span style={{ padding: "5px 10px", borderRadius: 999, background: "rgba(255,91,133,.12)", border: "1px solid rgba(255,91,133,.25)", fontSize: 11, color: "#ffabc1" }}>Latest release</span>
-            </div>
-            <p style={{ margin: "0 0 14px", fontSize: 13, lineHeight: 1.6, opacity: .82 }}>Explore the latest tools and improvements available in your KOYAL dashboard.</p>
-            <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: "9px 22px", margin: "0 0 18px", paddingLeft: 19, fontSize: 13, lineHeight: 1.6 }}>
-              <li>Chat history and conversation memory</li>
-              <li>Daily AI Hub with changing daily thoughts</li>
-              <li>Find Up business and service discovery</li>
-              <li>Tours &amp; Travels trip planning</li>
-              <li>Teacher Mode, Study Mode and Code Mode</li>
-              <li>Voice conversations, tasks and chat summaries</li>
-            </ul>
-            <button type="button" onClick={() => { setDailyHubOpen(true); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDownloadAppOpen(false); setCreditsOpen(false); setAiDetailsOpen(false); setCodeModeOpen(false); setHistoryOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "10px 17px", border: 0, borderRadius: 999, background: "linear-gradient(100deg,#ff477d,#a72c82)", color: "#fff", fontWeight: 800, fontSize: 13, cursor: "pointer", boxShadow: "0 7px 20px rgba(255,71,125,.22)" }}>
-              Try Now <span aria-hidden="true">→</span>
-            </button>
-          </section>
+
         </section>
       </div>
 
