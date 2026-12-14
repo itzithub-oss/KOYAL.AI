@@ -1391,6 +1391,7 @@ function KoyalApp() {
             <div className={styles.headerBrand}>
               <span className={styles.headerAvatar}><img src="/koyal-bird.png" alt=""/></span>
               <span className={styles.headerText}><strong>KOYAL <em>AI</em></strong><small>INTELLIGENCE WITH A SOFTER SOUL</small></span>
+              <span aria-label="Current version 6.0" style={{ marginLeft: 10, padding: "5px 10px", borderRadius: 999, border: "1px solid rgba(255,105,145,.45)", background: "rgba(255,71,109,.10)", color: "#ff9ab5", fontSize: 11, fontWeight: 800, letterSpacing: ".06em", whiteSpace: "nowrap" }}>v6.0</span>
             </div>
             <div className={styles.topActions}>
               {searchOpen && <input value={search} onChange={(e) => setSearch(e.target.value)} autoFocus className={styles.searchInput} placeholder="Search this chat..." aria-label="Search messages"/>}{searchOpen && search.trim() && <small aria-live="polite" style={{ whiteSpace: "nowrap", opacity: .75 }}>{visibleMessages.length} match{visibleMessages.length === 1 ? "" : "es"}</small>}
@@ -1796,6 +1797,27 @@ function KoyalApp() {
               </div>
             </form>
           </div>}
+          <section aria-labelledby="whats-new-title" style={{ margin: "18px 18px 24px", padding: "20px 22px", borderRadius: 20, border: "1px solid rgba(255,91,133,.30)", background: "linear-gradient(135deg,rgba(95,19,54,.24),rgba(31,17,39,.55))", boxShadow: "0 12px 35px rgba(0,0,0,.16)" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 12 }}>
+              <div>
+                <span style={{ color: "#ff91b1", fontSize: 10, fontWeight: 800, letterSpacing: ".18em" }}>PRODUCT UPDATE · v6.0</span>
+                <h2 id="whats-new-title" style={{ margin: "5px 0 0", fontSize: 20 }}>What’s New in KOYAL AI</h2>
+              </div>
+              <span style={{ padding: "5px 10px", borderRadius: 999, background: "rgba(255,91,133,.12)", border: "1px solid rgba(255,91,133,.25)", fontSize: 11, color: "#ffabc1" }}>Latest release</span>
+            </div>
+            <p style={{ margin: "0 0 14px", fontSize: 13, lineHeight: 1.6, opacity: .82 }}>Explore the latest tools and improvements available in your KOYAL dashboard.</p>
+            <ul style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: "9px 22px", margin: "0 0 18px", paddingLeft: 19, fontSize: 13, lineHeight: 1.6 }}>
+              <li>Chat history and conversation memory</li>
+              <li>Daily AI Hub with changing daily thoughts</li>
+              <li>Find Up business and service discovery</li>
+              <li>Tours &amp; Travels trip planning</li>
+              <li>Teacher Mode, Study Mode and Code Mode</li>
+              <li>Voice conversations, tasks and chat summaries</li>
+            </ul>
+            <button type="button" onClick={() => { setDailyHubOpen(true); setProfileOpen(false); setMemoryOpen(false); setTasksOpen(false); setRateReviewOpen(false); setFindUpOpen(false); setTravelOpen(false); setDownloadAppOpen(false); setCreditsOpen(false); setAiDetailsOpen(false); setCodeModeOpen(false); setHistoryOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }} style={{ display: "inline-flex", alignItems: "center", gap: 9, padding: "10px 17px", border: 0, borderRadius: 999, background: "linear-gradient(100deg,#ff477d,#a72c82)", color: "#fff", fontWeight: 800, fontSize: 13, cursor: "pointer", boxShadow: "0 7px 20px rgba(255,71,125,.22)" }}>
+              Try Now <span aria-hidden="true">→</span>
+            </button>
+          </section>
         </section>
       </div>
 
