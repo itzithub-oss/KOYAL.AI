@@ -323,6 +323,8 @@ function KoyalApp() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [lightMode, setLightMode] = useState(false);
+  const [backgroundPickerOpen, setBackgroundPickerOpen] = useState(false);
+  const [backgroundVideoEnabled, setBackgroundVideoEnabled] = useState(false);
   const [speakingIndex, setSpeakingIndex] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const [codeModeOpen, setCodeModeOpen] = useState(false);
@@ -351,6 +353,14 @@ function KoyalApp() {
     ? messages.filter((m) => m.content.toLowerCase().includes(search.toLowerCase()))
     : messages;
   const visibleChatSessions = searchChatSessions(chatSessions, historyQuery);
+
+  useEffect(() => {
+    try { setBackgroundVideoEnabled(window.localStorage.getItem("koyal-background-video") === "on"); } catch { /* storage may be unavailable */ }
+  }, []);
+
+  useEffect(() => {
+    try { window.localStorage.setItem("koyal-background-video", backgroundVideoEnabled ? "on" : "off"); } catch { /* storage may be unavailable */ }
+  }, [backgroundVideoEnabled]);
 
   useEffect(() => {
     let active = true;
@@ -1310,7 +1320,8 @@ function KoyalApp() {
   return (
     <main className={`${styles.app} ${lightMode ? styles.light : ""}`}>
       {booting && <BootScreen />}
-      <div className={styles.layout}>
+      {backgroundVideoEnabled && <video aria-hidden="true" autoPlay muted loop playsInline preload="metadata" src="https://raw.githubusercontent.com/itzithub-oss/KOYAL.AI/main/vidssave.com%20Divine%20Shivling%20Water%20Flow%20Meditation%20%E2%80%93%20Om%20Namah%20Shivaya%20_%20%23Shivling%20%23LordShiva%20%23spiritualbaths%20720P%20(1).mp4" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: .42, zIndex: 0, pointerEvents: "none" }} />}
+      <div className={styles.layout} style={{ position: "relative", zIndex: 1 }}>
         <button type="button" aria-label="Open navigation" className={styles.mobileMenuButton} onClick={() => setMobileNav(true)}><Icon name="menu"/></button>
         {mobileNav && <button type="button" aria-label="Close menu" className={styles.mobileDimmer} onClick={closeSidebar}/>}
         <aside className={`${styles.sidebar} ${mobileNav ? styles.sidebarOpen : ""}`}>
@@ -1426,13 +1437,14 @@ function KoyalApp() {
           </button>
         </aside>
 
-        <section className={styles.mainPanel}>
+        <section className={styles.mainPanel} style={backgroundVideoEnabled ? { background: "rgba(8,7,13,.28)" } : undefined}>
           <header className={styles.topbar}>
             <div className={styles.headerBrand}>
               <span className={styles.headerAvatar}><img src="/koyal-bird.png" alt=""/></span>
               <span className={styles.headerText}><strong>KOYAL <em>AI</em></strong><small>INTELLIGENCE WITH A SOFTER SOUL</small></span>
             </div>
             <div className={styles.topActions}>
+              <button type="button" className={styles.roundTop} title="Change dashboard background" aria-label="Change dashboard background" onClick={() => setBackgroundPickerOpen(true)}>▧</button>
               {searchOpen && <input value={search} onChange={(e) => setSearch(e.target.value)} autoFocus className={styles.searchInput} placeholder="Search this chat..." aria-label="Search messages"/>}{searchOpen && search.trim() && <small aria-live="polite" style={{ whiteSpace: "nowrap", opacity: .75 }}>{visibleMessages.length} match{visibleMessages.length === 1 ? "" : "es"}</small>}
               <button type="button" className={styles.roundTop} title={lightMode ? "Dark theme" : "Light theme"} aria-label="Toggle theme" onClick={() => setLightMode((v) => !v)}><Icon name={lightMode ? "sun" : "moon"}/></button>
               <button type="button" className={styles.roundTop} title="Search messages" aria-label="Search messages" onClick={() => {setSearchOpen((v) => !v);setSearch("");}}><Icon name="search"/></button>
@@ -1451,6 +1463,7 @@ function KoyalApp() {
               </div>
             </div>
           </header>
+          {backgroundPickerOpen && <div className={styles.modalOverlay} onClick={() => setBackgroundPickerOpen(false)}><div className={styles.modal} role="dialog" aria-modal="true" aria-label="Dashboard background" onClick={(event) => event.stopPropagation()}><div className={styles.modalHead}><h2>Dashboard Background</h2><button type="button" aria-label="Close background settings" onClick={() => setBackgroundPickerOpen(false)}><Icon name="x"/></button></div><p style={{ margin: "0 0 16px", color: "var(--muted, #aaa)", fontSize: 13 }}>Choose the look of your KOYAL dashboard.</p><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12 }}><button type="button" aria-pressed={!backgroundVideoEnabled} onClick={() => setBackgroundVideoEnabled(false)} style={{ minHeight: 92, borderRadius: 14, padding: 14, textAlign: "left", color: "inherit", border: !backgroundVideoEnabled ? "2px solid #ff476d" : "1px solid rgba(255,255,255,.18)", background: "linear-gradient(145deg,#211020,#08070d)" }}><strong>Original KOYAL Theme</strong><small style={{ display: "block", marginTop: 7, opacity: .7 }}>Default dark background</small></button><button type="button" aria-pressed={backgroundVideoEnabled} onClick={() => setBackgroundVideoEnabled(true)} style={{ minHeight: 92, borderRadius: 14, padding: 14, textAlign: "left", color: "inherit", border: backgroundVideoEnabled ? "2px solid #ff476d" : "1px solid rgba(255,255,255,.18)", background: "linear-gradient(145deg,rgba(50,28,55,.8),rgba(8,7,13,.9))" }}><strong>Divine Shivling Video</strong><small style={{ display: "block", marginTop: 7, opacity: .7 }}>Animated Om Namah Shivaya background</small></button></div><p style={{ margin: "14px 0 0", fontSize: 11, opacity: .6 }}>Your selection is saved on this device.</p></div></div>}
 
           {publicAnnouncements.filter((item) => !dismissedAnnouncements.includes(item.id)).slice(0, 5).map((item) => (
             <article key={item.id} role="status" style={{ margin: "12px 18px 0", padding: "13px 15px", borderRadius: 15, border: item.priority === "urgent" ? "1px solid rgba(255,75,100,.55)" : "1px solid rgba(255,120,155,.25)", background: item.priority === "urgent" ? "rgba(130,25,48,.20)" : "rgba(255,105,145,.07)", display: "flex", alignItems: "flex-start", gap: 12 }}>
